@@ -1,0 +1,6 @@
+usage: bash vpack.sh [arguments] [config]
+
+arguments:
+--help [link|zpack]
+--link [toml_config]
+--zpack [mcpack|mcaddon] [project_folder]

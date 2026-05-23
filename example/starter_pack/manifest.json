@@ -1,0 +1,29 @@
+{
+    "format_version": 2,
+    "header": {
+        "name": "starterpack",
+        "description": "give you starter pack in survival world!",
+        "version": [1, 0, 0],
+        "uuid": "6d9398c9-4ec1-4edb-8ddf-e0611f98ab67",
+        "pack_scope": "any",
+        "min_engine_version": [1, 20, 0]
+    },
+    "modules": [{
+        "description": "Welcome function scripts",
+        "type": "script",
+        "language": "javascript",
+        "entry": "scripts/main.js",
+        "uuid": "378395f5-ce92-442d-9b9c-3bab881294ad",
+        "version": [1, 0, 0]
+    }],
+    "dependencies": [{
+        "module_name": "@minecraft/server",
+        "version": "1.10.0"
+    }],
+    "metadata": {
+        "author": [
+            "developer"
+        ],
+        "license": "MIT"
+    }
+}

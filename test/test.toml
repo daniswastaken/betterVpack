@@ -1,0 +1,40 @@
+format_version = 2
+
+[header]
+allow_random_seed = false
+base_game_version = [1, 20, 0]
+des = "test addon"
+lock_template_options = false
+min_engine_version = [1, 20, 0]
+name = "test addon"
+pack_scope = "any"
+version = [1, 0, 0]
+
+[modules]
+des = "test addon modules"
+type = "data"
+version = [1, 0, 0]
+
+[depen]
+module_name = "@minecraft/server"
+version = [1, 10, 0]
+
+[capabilities]
+types = [
+	"chemestry",
+	"editorExtension",
+	"experimental_custom_ui",
+	"raytraced",
+	"pbr"
+]
+
+[metadata]
+author = ["you"]
+license = "MIT"
+url = "https://example.com"
+
+[metadata.generated_with]
+example_tools = ["1.0"]
+
+[locationbar]
+path = "/home/user/Desktop/Vpack/test/"

@@ -1,0 +1,12 @@
+usage: bash vpack.sh --link [toml_config]
+
+example code (recommended):
+bash vpack.sh --link test/test
+
+example code (wrong):
+bash vpack.sh --link test/test.toml
+
+note!:
+`You don't need to add an extension to your toml configuration file
+ The system will add .toml to the end of your toml configuration file
+ So, if you have a toml configuration file named test.toml, you can simply type test`

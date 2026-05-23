@@ -1,0 +1,23 @@
+{
+    "format_version": 2,
+    "header": {
+        "name": "noob_skin",
+        "description": "change default skin to roblox noob skin",
+        "version": [1, 0, 0],
+        "uuid": "0694ea79-1e90-4935-8e50-a27fbf239d1f",
+        "pack_scope": "any",
+        "min_engine_version": [1, 20, 0]
+    },
+    "modules": [{
+        "description": "noob skin module",
+        "type": "resources",
+        "uuid": "06896825-87e9-49f2-a086-0b171502c7b0",
+        "version": [1, 0, 0]
+    }],
+    "metadata": {
+        "author": [
+            "developer"
+        ],
+        "license": "MIT"
+    }
+}

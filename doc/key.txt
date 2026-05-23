@@ -1,0 +1,47 @@
+PROPERTIES:
+- format_version
+- header
+- modules
+- dependencies
+- capabilities
+- metadata
+
+HEADERS:
+- allow_random_seed			boolean
+- base_game_version			vector
+- description				string
+- lock_template_options		boolean
+- min_engine_version		vector
+- name						string
+- pack_scope				[any][global][world]
+- version					vector
+
+MODULES:
+- description				string
+- type						[resources][data][world_template][script]
+- version					vector
+
+DEPENDENCIES:
+- module_name				string
+- version					vector
+
+CAPABILITIES				array
+- chemestry
+- editorExtension
+- experimental_custom_ui
+- raytraced
+- pbr
+
+METADATA
+- author					array
+- license					string
+- generated_with			JSON Object
+- url						string
+
+LOCATIONBAR
+- path                      string
+
+NOTE AUTO GENERATE:
+uuid						string
+language *type="script"*	string
+product_type				string

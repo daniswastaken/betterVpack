@@ -1,0 +1,50 @@
+this documentation for they don't know how to use it.
+it simple and clean code because this program using .toml for generate automatically project folder and manifest.json
+Example code in config :
+
+
+format_version = 2
+
+[header]
+allow_random_seed = false
+base_game_engine = [1, 20, 0]
+des = "test addon"
+lock_template_options = false
+min_engine_version = [1, 20, 0]
+pack_scope = "any"
+version = [1, 0, 0]
+
+[modules]
+des = "test addon modules"
+type = "data"
+version = [1, 0, 0]
+
+[depen]
+module_name = "@minecraft/server"
+version = [1, 1, 0]
+
+[capabilities]
+types = [
+	"chemestry",
+	"editorExtension",
+	"experimental_custom_ui",
+	"raytraced",
+	"pbr"
+]
+
+[metadata]
+author = ["you"]
+license = "MIT"
+url = "https://example.com"
+
+[metadata.generated_with]
+example_tools = ["1.0"]
+
+Note:
+`The version in the header is different from the version in other modules and version keys`
+`please read key.txt for information about data type!`
+
+Auto Generated:
+`if developer write type="script", system automatically give "language": "javascript" in manifest.json`
+`The system automatically fills in the UUID code in each property`
+`system automatically give "product_type": "addon" in manifest.json`
