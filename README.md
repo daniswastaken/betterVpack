@@ -21,7 +21,7 @@ this software have 2 main function.
 - `link`      generate project template from toml file configuration
 - `zpack`     compress folder project into the mcpack or mcaddon
 
-# version 1.0.0 : add new feature
+# version 1.0.1 : add new feature
 - `version`   new version system
 - `license`   license file doc
 
