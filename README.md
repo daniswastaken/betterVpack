@@ -1,6 +1,6 @@
 # vpack : minecraft bedrock add-on template script
 this software for developer who don't want to setup the project.
-only for minecraft bedrock dev.
+only for `minecraft bedrock dev`.
 this software made with python and bash, so it will be fast software.
 write by `CodingCraft`
 
@@ -76,5 +76,5 @@ product_type				string
 
 # behind layers : automation code
 - if you want to create new project with `--link`, it just need file name and don't need extension file. because system will be replace it with .toml
-- if you want to build manifest.json but lazy to make many key=value, you can write important thing only, if you do that, system will be replace it with another key=value in manifest.json
+- if you want to build `manifest.json` but lazy to make many key=value, you can write important thing only, if you do that, system will be replace it with another key=value in manifest.json
 - system automaticly create a new uuid when you make a new project.
