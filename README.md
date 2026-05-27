@@ -2,7 +2,7 @@
 this software for developer who don't want to setup the project.
 only for `minecraft bedrock dev`.
 this software made with python and bash, so it will be fast software.
-write by `CodingCraft``
+write by `CodingCraft`
 
 # System : how to work ?
 `bash vpack.sh --link test/test` for example project template
@@ -26,7 +26,7 @@ this software have 2 main function.
 - `license`   license file doc
 
 # key and value : manifest edition
-PROPERTIES:
+`PROPERTIES`:
 - format_version
 - header
 - modules
@@ -34,7 +34,7 @@ PROPERTIES:
 - capabilities
 - metadata
 
-HEADERS:
+`HEADERS`:
 - allow_random_seed			boolean
 - base_game_version			vector
 - description				string
@@ -44,29 +44,29 @@ HEADERS:
 - pack_scope				[any][global][world]
 - version					vector
 
-MODULES:
+`MODULES`:
 - description				string
 - type						[resources][data][world_template][script]
 - version					vector
 
-DEPENDENCIES:
+`DEPENDENCIES`:
 - module_name				string
 - version					vector
 
-CAPABILITIES				array
+`CAPABILITIES`			array
 - chemestry
 - editorExtension
 - experimental_custom_ui
 - raytraced
 - pbr
 
-METADATA
+`METADATA`
 - author					array
 - license					string
 - generated_with			JSON Object
 - url						string
 
-LOCATIONBAR
+`LOCATIONBAR`
 - path                      string
 
 NOTE AUTO GENERATE:
