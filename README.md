@@ -2,7 +2,7 @@
 this software for developer who don't want to setup the project.
 only for `minecraft bedrock dev`.
 this software made with python and bash, so it will be fast software.
-write by `CodingCraft`
+write by `CodingCraft``
 
 # System : how to work ?
 `bash vpack.sh --link test/test` for example project template
