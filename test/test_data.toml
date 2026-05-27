@@ -1,0 +1,14 @@
+format_version = 2
+
+[header]
+name = "test addon data"
+
+[modules]
+type = "data"
+
+[metadata]
+author = ["test_data"]
+license = "MIT"
+
+[locationbar]
+path = "example/auto/"

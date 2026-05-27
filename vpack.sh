@@ -1,18 +1,6 @@
 case "$1" in
     "--help")
-        case "$2" in
-            "link")
-                cat doc/cmd/link.txt
-            ;;
-            "zpack")
-                cat doc/cmd/zpack.txt
-            ;;
-            "")
-                cat doc/help.txt
-            ;;
-            *)
-                echo "its not official command!"
-        esac
+        cat doc/README.md
     ;;
 
     "--link")
@@ -33,12 +21,20 @@ case "$1" in
         fi
 
         if [ "$FORMAT_PACK" = "mcpack" ]; then
-            python3 src/vpack_zip.py 1 ${FOLDER_TARGET}
+            python3 src/vpack_zip.py mcpack ${FOLDER_TARGET}
         elif [ "$FORMAT_PACK" = "mcaddon" ]; then
-            python3 src/vpack_zip.py 2 ${FOLDER_TARGET}
+            python3 src/vpack_zip.py mcaddon ${FOLDER_TARGET}
         else
             echo "Error: Format must be 'mcpack' or 'mcaddon'!"
         fi
+    ;;
+
+    "--version")
+        grep . CHANGELOG.txt | tail -n 1
+    ;;
+
+    "--license")
+        cat LICENSE
     ;;
 
     *)

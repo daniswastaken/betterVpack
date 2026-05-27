@@ -1,0 +1,2 @@
+1.0.0 : early software
+1.0.1 : add --version, --license, new automation
