@@ -29,7 +29,7 @@ case "$1" in
         if [ "$FORMAT_PACK" = "mcpack" ]; then
             python3 src/vpack_zip.py mcpack ${FOLDER_TARGET}
         elif [ "$FORMAT_PACK" = "mcaddon" ]; then
-            python3 src/vpack_zip.py mcaddon ${FOLDER_TARGET}
+            python3 src/vpack_zip.py mcaddon "$3.link"
         else
             echo "Error: Format must be 'mcpack' or 'mcaddon'!"
         fi
