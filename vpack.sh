@@ -1,6 +1,12 @@
 case "$1" in
     "--help")
-        cat doc/README.md
+        echo "Usage: vpack [option] [args]"
+        echo "Options:"
+        echo "  --help                      Show this help message"
+        echo "  --link [name]               Create a link file for the specified name"
+        echo "  --zpack [format] [folder]   Create a zip pack in the specified format (mcpack or mcaddon) from the given folder"
+        echo "  --version                   Show the current version of vpack"
+        echo "  --license                   Show the license information for vpack"
     ;;
 
     "--link")
