@@ -1,0 +1,12 @@
+[header]
+name = "test addon data"
+
+[modules]
+type = "data"
+
+[metadata]
+author = ["test_data"]
+license = "MIT"
+
+[locationbar]
+path = "example/manual/"

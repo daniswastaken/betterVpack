@@ -1,0 +1,12 @@
+[header]
+name = "test addon script"
+
+[modules]
+type = "script"
+
+[depen]
+module_name = "@minecraft/server"
+version = [1, 10, 0]
+
+[locationbar]
+path = "example/manual/"

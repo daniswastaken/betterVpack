@@ -1,0 +1,64 @@
+{
+    "format_version": 2,
+    "header": {
+        "allow_random_seed": false,
+        "base_game_version": [
+            1,
+            21,
+            0
+        ],
+        "des": "A Minecraft Addon",
+        "lock_template_options": false,
+        "name": "test addon script",
+        "min_engine_version": [
+            1,
+            20,
+            0
+        ],
+        "pack_scope": "any",
+        "version": [
+            1,
+            0,
+            0
+        ],
+        "uuid": "8b00b9e1-1f8a-408d-8989-9cb63829d865"
+    },
+    "modules": [
+        {
+            "description": "",
+            "type": "script",
+            "version": [
+                1,
+                0,
+                0
+            ],
+            "uuid": "9a0ffd3f-8b28-4078-83a5-e052d92c43d7",
+            "entry": "scripts/main.js",
+            "language": "javascript"
+        }
+    ],
+    "dependencies": [
+        {
+            "module_name": "@minecraft/server",
+            "version": [
+                1,
+                10,
+                0
+            ]
+        }
+    ],
+    "capabilities": [],
+    "metadata": {
+        "authors": [
+            "Unknown"
+        ],
+        "license": "MIT",
+        "url": "",
+        "product_type": "addon",
+        "generated_with": {
+            "toml_generator": [
+                "1.0"
+            ]
+        }
+    }
+}
