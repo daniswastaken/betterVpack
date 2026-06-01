@@ -1,1 +1,2 @@
 0.0.1 : early software
+0.0.2 : add `--check` and auto git init
