@@ -5,6 +5,7 @@ import os
 import uuid
 import tomllib
 import json
+import subprocess
 
 arg = sys.argv[1]
 
@@ -17,6 +18,7 @@ match arg:
         print("  --link [toml_file_config]   Create a symbolic link")
         print("  --mcpack [folder_project]   Create a compressed archive")
         print("  --mcaddon [link_file]       Create a Minecraft Addon container from a .link file")
+        print("  --check                     Check if the required dependencies are installed")
     case "--version":
         path = pathlib.Path("CHANGELOG.txt")
         if not path.exists():
@@ -107,6 +109,7 @@ match arg:
             
             path = str(config["locationbar"].get("path"))
             full = os.path.join(path, str(header_config.get("name", "Unnamed Pack")))
+            git_init = subprocess.run("git init", cwd=full, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
             os.makedirs(full, exist_ok=True)
             manifest_path = os.path.join(full, "manifest.json")
@@ -148,7 +151,7 @@ match arg:
         print("under development!")
     case "--check":
         if shutil.which("git") and shutil.which("python") or shutil.which("python3"):
-            print("python/python3 exist in system\ngit exist in system\n")
+            print("python and git exist!")
         else:
             print("need python/python3 and git for requirement!\n")
     case _:
