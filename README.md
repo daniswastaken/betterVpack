@@ -1,4 +1,4 @@
-# Vpack : minecraft bedrock add-on template script
+# Vpack : CLI automation for Minecraft Bedrock Dev
 this software for developer who don't want to setup the project.
 only for `minecraft bedrock dev`.
 this software made with python, so it will be fast software.
