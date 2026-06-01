@@ -5,11 +5,11 @@ this software made with python, so it will be fast software.
 write by `CodingCraft`
 
 # System : how to work ?
-`python3 vpack.py --help` for information about this software
-`python3 vpack.py --link test/test` for example project template
-`python3 vpack.py --mcpack example/starter_pack` for compress `starter_pack` folder into mcpack
-`python3 vpack.py --mcaddon example/starter_pack.mcpack` for contain `starter_pack.mcpack` into mcaddon
-`python3 vpack.py --check` for checking system requirement
+- `python3 vpack.py --help` for information about this software
+- `python3 vpack.py --link test/test` for example project template
+- `python3 vpack.py --mcpack example/starter_pack` for compress `starter_pack` folder into mcpack
+- `python3 vpack.py --mcaddon example/starter_pack.mcpack` for contain `starter_pack.mcpack` into mcaddon
+- `python3 vpack.py --check` for checking system requirement
 
 # System Requirement
 need `python` or `python3` and `git` for running system
@@ -71,11 +71,12 @@ this software have 3 main function.
 - path                      `string`
 
 NOTE AUTO GENERATE:
-uuid						string
-language *type="script"*	string
-product_type				string
+- uuid						`string`
+- language *type="script"*	`string`
+- product_type				`string`
 
 # behind layers : automation code
 - if you want to create new project with `--link`, it just need file name and don't need extension file. because system will be replace it with .toml
+- - if you want to wrippe your mcpack project using `--mcaddon`, it just need file name and don't need extension file, because system will be replace it with .txt
 - if you want to build `manifest.json` but lazy to make many key=value, you can write important thing only, if you do that, system will be replace it with another key=value in manifest.json
 - system automaticly create a new uuid when you make a new project.
