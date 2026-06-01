@@ -12,7 +12,8 @@ write by `CodingCraft`
 - `python3 vpack.py --check` for checking system requirement
 
 # System Requirement
-need `python` or `python3` and `git` for running system
+- python/python3
+- git
 
 # folder function
 - `example` folder is example mcpack project for testing
@@ -77,6 +78,6 @@ NOTE AUTO GENERATE:
 
 # behind layers : automation code
 - if you want to create new project with `--link`, it just need file name and don't need extension file. because system will be replace it with .toml
-- - if you want to wrippe your mcpack project using `--mcaddon`, it just need file name and don't need extension file, because system will be replace it with .txt
+- if you want to wrippe your mcpack project using `--mcaddon`, it just need file name and don't need extension file, because system will be replace it with .txt
 - if you want to build `manifest.json` but lazy to make many key=value, you can write important thing only, if you do that, system will be replace it with another key=value in manifest.json
 - system automaticly create a new uuid when you make a new project.
