@@ -36,25 +36,25 @@ this software have 3 main function.
 - metadata
 
 `HEADERS`:
-- allow_random_seed			boolean
-- base_game_version			vector
-- description				string
-- lock_template_options		boolean
-- min_engine_version		vector
-- name						string
-- pack_scope				[any][global][world]
-- version					vector
+- allow_random_seed			`boolean`
+- base_game_version			`vector`
+- description				`string`
+- lock_template_options		`boolean`
+- min_engine_version		`vector`
+- name						`string`
+- pack_scope				`[any][global][world]`
+- version					`vector`
 
 `MODULES`:
-- description				string
-- type						[resources][data][script]
-- version					vector
+- description				`string`
+- type						`[resources][data][script]`
+- version					`vector`
 
 `DEPENDENCIES`:
-- module_name				string
-- version					vector
+- module_name				`string`
+- version					`vector`
 
-`CAPABILITIES`			array
+`CAPABILITIES`			`array`
 - chemestry
 - editorExtension
 - experimental_custom_ui
@@ -62,13 +62,13 @@ this software have 3 main function.
 - pbr
 
 `METADATA`
-- author					array
-- license					string
-- generated_with			JSON Object
-- url						string
+- author					`array`
+- license					`string`
+- generated_with			`JSON Object`
+- url						`string`
 
 `LOCATIONBAR`
-- path                      string
+- path                      `string`
 
 NOTE AUTO GENERATE:
 uuid						string
