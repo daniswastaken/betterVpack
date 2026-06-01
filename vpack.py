@@ -146,5 +146,10 @@ match arg:
         os.rename(f"{input_path}.zip", f"{input_path}.mcpack")
     case "--mcaddon":
         print("under development!")
+    case "--check":
+        if shutil.which("git") and shutil.which("python") or shutil.which("python3"):
+            print("python/python3 exist in system\ngit exist in system\n")
+        else:
+            print("need python/python3 and git for requirement!\n")
     case _:
         print("Error: Invalid option! Use --help for more information.")
