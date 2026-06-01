@@ -1,0 +1,3 @@
+example/noob_skin.mcpack
+example/starter_pack.mcpack
+example/welcome_addon.mcpack

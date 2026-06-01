@@ -1,11 +1,4 @@
-import shutil
-import sys
-import pathlib
-import os
-import uuid
-import tomllib
-import json
-import subprocess
+import shutil, sys, pathlib, os, uuid, tomllib, json, subprocess, zipfile
 
 arg = sys.argv[1]
 
@@ -17,7 +10,7 @@ match arg:
         print("  --version                   Show the version of the program")
         print("  --link [toml_file_config]   Create a symbolic link")
         print("  --mcpack [folder_project]   Create a compressed archive")
-        print("  --mcaddon [link_file]       Create a Minecraft Addon container from a .link file")
+        print("  --mcaddon [link_file]       Create a Minecraft Addon container from a .txt file")
         print("  --check                     Check if the required dependencies are installed")
     case "--version":
         path = pathlib.Path("CHANGELOG.txt")
@@ -148,10 +141,25 @@ match arg:
         shutil.make_archive(input_path, "zip", root_dir=input_path, base_dir=".")
         os.rename(f"{input_path}.zip", f"{input_path}.mcpack")
     case "--mcaddon":
-        print("under development!")
+        input_path = f"{sys.argv[2]}.txt"
+        try:
+            with open(input_path, "r") as file:
+                links = [line.strip() for line in file if line.strip()]
+
+                output_name = f"{input_path}.mcaddon"
+
+                with zipfile.ZipFile(output_name, "w", zipfile.ZIP_DEFLATED) as addon_zip:
+                    for i in links:
+                        if os.path.exists(i):
+                            addon_zip.write(i, arcname=os.path.basename(i))
+                        else:
+                            print(f"File not found: {i}")
+        except FileNotFoundError:
+            print(f"File not found: {input_path}")
+            sys.exit(1)
     case "--check":
         if shutil.which("git") and shutil.which("python") or shutil.which("python3"):
-            print("python and git exist!")
+            print("python exist!\ngit exist!")
         else:
             print("need python/python3 and git for requirement!\n")
     case _:
