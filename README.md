@@ -5,15 +5,14 @@ this software made with python, so it will be fast software.
 write by `CodingCraft`
 
 # System : how to work ?
-- `python3 vpack.py --help` for information about this software
+- `python3 vpack.py --page` for information about this software like help command, version, and requirement checker
 - `python3 vpack.py --link test/test` for example project template
 - `python3 vpack.py --mcpack example/starter_pack` for compress `starter_pack` folder into mcpack
 - `python3 vpack.py --mcaddon example/starter_pack.mcpack` for contain `starter_pack.mcpack` into mcaddon
-- `python3 vpack.py --check` for checking system requirement
 
 # System Requirement
-- python/python3
-- git
+- `python/python3`
+- `git`
 
 # folder function
 - `example` folder is example mcpack project for testing
@@ -24,8 +23,7 @@ this software have 3 main function.
 - `link`      generate project template from toml file configuration
 - `mcpack`    compress folder project into the mcpack
 - `mcaddon`   compress folder project into the mcaddon
-- `version`   show newest version
-- `help`      more information about software
+- `page`      more information about software
 
 # key and value : manifest edition
 `PROPERTIES`:

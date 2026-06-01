@@ -3,16 +3,14 @@ import shutil, sys, pathlib, os, uuid, tomllib, json, subprocess, zipfile
 arg = sys.argv[1]
 
 match arg:
-    case "--help":
+    case "--page":
         print("usage: python3 vpack.py [options] [more]\n")
         print("options:")
-        print("  --help                      Show this help message")
-        print("  --version                   Show the version of the program")
+        print("  --page                      Show this help message")
         print("  --link [toml_file_config]   Create a symbolic link")
         print("  --mcpack [folder_project]   Create a compressed archive")
         print("  --mcaddon [link_file]       Create a Minecraft Addon container from a .txt file")
-        print("  --check                     Check if the required dependencies are installed")
-    case "--version":
+
         path = pathlib.Path("CHANGELOG.txt")
         if not path.exists():
             print("CHANGELOG.txt not found!")
@@ -21,6 +19,11 @@ match arg:
         with open("CHANGELOG.txt", "r", encoding="utf-8") as version:
             line = version.readlines()
             print(line[-1].strip())
+
+        if shutil.which("git") and shutil.which("python") or shutil.which("python3"):
+            print("\npython exist!\ngit exist!")
+        else:
+            print("need python/python3 and git for requirement!\n")
     case "--link":
         input_path = sys.argv[2]
         uuidgen = lambda: str(uuid.uuid4())
@@ -157,10 +160,5 @@ match arg:
         except FileNotFoundError:
             print(f"File not found: {input_path}")
             sys.exit(1)
-    case "--check":
-        if shutil.which("git") and shutil.which("python") or shutil.which("python3"):
-            print("python exist!\ngit exist!")
-        else:
-            print("need python/python3 and git for requirement!\n")
     case _:
-        print("Error: Invalid option! Use --help for more information.")
+        print("Error: Invalid option! Use --page for more information.")
