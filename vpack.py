@@ -145,9 +145,6 @@ match arg:
         shutil.make_archive(input_path, "zip", root_dir=input_path, base_dir=".")
         os.rename(f"{input_path}.zip", f"{input_path}.mcpack")
     case "--mcaddon":
-        input_path = sys.argv[2]
-        if not os.path.isfile(input_path) and not input_path.endswith(".link"):
-            print(f"{input_path} is not a valid file!")
-            sys.exit(1)
+        print("under development!")
     case _:
         print("Error: Invalid option! Use --help for more information.")
