@@ -205,7 +205,7 @@ match arg:
             if not os.path.exists(".git"):
                 subprocess.run("git init", shell=True)
                 print(f"{BOLD}{GREEN}Initialized{RESET} a new Git Repository.")
-            subprocess.run(f"git add . && git commit -m 'Update {input_path}' && git push", shell=True)
+            subprocess.run(f"git add . && git commit -m 'Update Repo' && git push", shell=True)
 
     case _:
         die("Invalid option! Use --page for more information.")
