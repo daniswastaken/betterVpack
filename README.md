@@ -5,10 +5,15 @@ this software made with python, so it will be fast software.
 write by `CodingCraft`
 
 # System : how to work ?
-- `python3 vpack.py --page` for information about this software like help command, version, and requirement checker
-- `python3 vpack.py --link test/test` for example project template
-- `python3 vpack.py --mcpack example/starter_pack` for compress `starter_pack` folder into mcpack
-- `python3 vpack.py --mcaddon example/starter_pack.mcpack` for contain `starter_pack.mcpack` into mcaddon
+- `python3 vpack.py page` for information about this software like help command, version, and requirement checker
+- `python3 vpack.py link test/test` for example project template
+- `python3 vpack.py mcpack example/starter_pack` for compress `starter_pack` folder into mcpack
+- `python3 vpack.py mcaddon example/starter_pack.mcpack` for contain `starter_pack.mcpack` into mcaddon
+- `python3 vpack.py commit example` for upload single project on example folder into github repository
+- `python3 vpack.py commit --all` for push all of project folder into github repository
+
+# What is deffirent between only path and --all in commit function ?
+Use a specific path to push a single project, or use --all to upload all projects listed in your configuration file to your GitHub repository.
 
 # System Requirement
 - `python/python3`
@@ -24,6 +29,7 @@ this software have 3 main function.
 - `mcpack`    compress folder project into the mcpack
 - `mcaddon`   compress folder project into the mcaddon
 - `page`      more information about software
+- `commit`    auto upload project to github repository
 
 # key and value : manifest edition
 `PROPERTIES`:
