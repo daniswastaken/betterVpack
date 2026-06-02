@@ -2,6 +2,8 @@ import shutil, sys, pathlib, os, uuid, tomllib, json, subprocess, zipfile
 
 arg = sys.argv[1]
 
+RED = "\033[31m"
+
 match arg:
     case "--page":
         print("usage: python3 vpack.py [options] [more]\n")
@@ -13,7 +15,7 @@ match arg:
 
         path = pathlib.Path("CHANGELOG.txt")
         if not path.exists():
-            print("CHANGELOG.txt not found!")
+            print(f"{RED}Error: CHANGELOG.txt not found!")
             sys.exit(1)
             
         with open("CHANGELOG.txt", "r", encoding="utf-8") as version:
@@ -23,7 +25,7 @@ match arg:
         if shutil.which("git") and shutil.which("python") or shutil.which("python3"):
             print("\npython exist!\ngit exist!")
         else:
-            print("need python/python3 and git for requirement!\n")
+            print(f"{RED}need python/python3 and git for requirement!\n")
     case "--link":
         input_path = sys.argv[2]
         uuidgen = lambda: str(uuid.uuid4())
@@ -138,7 +140,7 @@ match arg:
     case "--mcpack":
         input_path = sys.argv[2]
         if not os.path.isdir(input_path):
-            print(f"{input_path} is not a valid directory!")
+            print(f"{RED}Error: {input_path} is not a valid directory!")
             sys.exit(1)
         
         shutil.make_archive(input_path, "zip", root_dir=input_path, base_dir=".")
@@ -156,9 +158,45 @@ match arg:
                         if os.path.exists(i):
                             addon_zip.write(i, arcname=os.path.basename(i))
                         else:
-                            print(f"File not found: {i}")
+                            print(f"{RED}Error: File not found: {i}")
         except FileNotFoundError:
             print(f"File not found: {input_path}")
             sys.exit(1)
+    case "commit":
+        if len(sys.argv) < 3:
+            print(f"{RED}Error: No project specified for commit!")
+            sys.exit(1)
+
+        input_path = sys.argv[2]
+
+        if not shutil.which("git"):
+            print(f"{RED}Error: Git is not installed or not found in PATH!")
+            sys.exit(1)
+
+        if input_path == "--all":
+            # baca file TXT dan akan langsung nge-commit dan push semua nya ke GitHub
+            files = sys.argv[3]
+            if len(files) < 3:
+                print(f"{RED}Error: No files specified for commit!")
+                sys.exit(1)
+
+            if not os.path.isfile(files) and not files.endswith(".txt"):
+                print(f"{RED}Error: File {files} not found!\nThe specified file must be a .txt file!")
+                sys.exit(1)
+            
+            try:
+                with open(files, "r") as file:
+                    paths = [line.strip() for line in file if line.strip()]
+                    for path in paths:
+                        if os.path.exists(path):
+                            subprocess.run(f"git add {path}", shell=True)
+                        else:
+                            print(f"{RED}Error: File not found: {path}")
+                subprocess.run("git commit -m 'Update multiple files' && git push", shell=True)
+            except FileNotFoundError:
+                print(f"{RED}Error: File not found: {files}")
+                sys.exit(1)
+        else:
+            subprocess.run(f"git add {input_path} && git commit -m 'Update {input_path}' && git push", shell=True)
     case _:
-        print("Error: Invalid option! Use --page for more information.")
+        print(f"{RED}Error: Invalid option! Use --page for more information.")

@@ -21,18 +21,18 @@
             0,
             0
         ],
-        "uuid": "a111fa8b-3bf0-461a-abf3-dc1c189297d8"
+        "uuid": "f1ce74b7-c58e-43a5-8218-2316a405d206"
     },
     "modules": [
         {
-            "description": "",
+            "description": "A Minecraft Add-on Modules",
             "type": "data",
             "version": [
                 1,
                 0,
                 0
             ],
-            "uuid": "d0d28112-9794-4e53-9349-ca98381556b2"
+            "uuid": "774299ba-7605-4fc2-9f4f-4040e5e82d54"
         }
     ],
     "dependencies": [],
@@ -44,10 +44,6 @@
         "license": "MIT",
         "url": "",
         "product_type": "addon",
-        "generated_with": {
-            "toml_generator": [
-                "1.0"
-            ]
-        }
+        "generated_with": {}
     }
 }
