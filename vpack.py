@@ -5,13 +5,12 @@ RED = "\033[31m"
 BOLD = "\033[1m"
 RESET = "\033[0m"
 GREEN = "\033[92m"
+YELLOW = "\033[33m"
 
 def die(message):
-    """Menampilkan error ala GCC dan keluar dari program"""
     print(f"{BOLD}{RED}Error:{RESET} {message}")
     sys.exit(1)
 
-# Pastikan ada argumen yang dimasukkan
 if len(sys.argv) < 2:
     die("No command specified! Use --page for help.")
 
@@ -27,9 +26,8 @@ match arg:
         print("  mcaddon [link_file]       Create a Minecraft Addon container from a .txt file")
         print("  commit [path/--all]       Git auto-sync\n")
 
-        path = pathlib.Path("CHANGELOG.txt")
-        if not path.exists():
-            print(f"{BOLD}{RED}Warning{RESET}: CHANGELOG.txt not found!")
+        if not pathlib.Path("CHANGELOG.txt").exists():
+            print(f"{BOLD}{YELLOW}Warning{RESET}: CHANGELOG.txt not found!")
         else:
             with open("CHANGELOG.txt", "r", encoding="utf-8") as version:
                 print(version.readlines()[-1].strip())
@@ -37,13 +35,13 @@ match arg:
         if shutil.which("git") and (shutil.which("python") or shutil.which("python3")):
             print(f"Requirements satisfied (Python & Git {BOLD}{GREEN}found{RESET}).")
         else:
-            die(f"Need python/python3 and git installed!")
+            die("Need python/python3 and git installed!")
 
     case "link":
-        if len(sys.argv) < 3: die("No TOML config specified for --link!")
+        if len(sys.argv) < 3: die("No TOML config specified for `link`!")
         input_path = sys.argv[2]
         uuidgen = lambda: str(uuid.uuid4())
-        if not os.path.exists(f"{input_path}.toml"): die(f"Config file {input_path}.toml {BOLD}{RED}not found!{RESET}")
+        if not os.path.exists(f"{input_path}.toml"): die(f"Config file {input_path}.toml not found!")
         
         with open(f"{input_path}.toml", "rb") as file:
                 config = tomllib.load(file)
@@ -83,7 +81,7 @@ match arg:
 
         if isinstance(dependency_config, dict) and dependency_config:
             dependency = {
-                "module_name": str(dependency_config.get("module_name", "")),
+                "module_name": str(dependency_config.get("module_name", "@minecraft/server")),
                 "version": list(dependency_config.get("version", [1, 10, 0]))
             }
             dependencies.append(dependency)
@@ -152,7 +150,7 @@ match arg:
         print(f"Link created {BOLD}{GREEN}successfully{RESET}.")
 
     case "mcpack":
-        if len(sys.argv) < 3: die("No directory specified for --mcpack!")
+        if len(sys.argv) < 3: die("No directory specified for `mcpack`!")
         input_path = sys.argv[2]
         if not os.path.isdir(input_path): die(f"{input_path} is not a valid directory!")
         
@@ -161,7 +159,7 @@ match arg:
         print(f"Packaged {BOLD}{GREEN}successfully{RESET}.")
 
     case "mcaddon":
-        if len(sys.argv) < 3: die("No text file specified for --mcaddon!")
+        if len(sys.argv) < 3: die("No text file specified for `mcaddon`!")
         input_path = f"{sys.argv[2]}.txt"
         if not os.path.isfile(input_path): die(f"File {input_path} not found!")
         
@@ -180,7 +178,7 @@ match arg:
         print(f"Container {BOLD}{GREEN}successfully{RESET} created.")
 
     case "commit":
-        if len(sys.argv) < 3: die("No project specified for commit!")
+        if len(sys.argv) < 3: die("No project specified for `commit`!")
         if not shutil.which("git"): die(f"Git is {BOLD}{RED}not installed{RESET} or not found in PATH!")
 
         input_path = sys.argv[2]
@@ -205,7 +203,7 @@ match arg:
             if not os.path.exists(".git"):
                 subprocess.run("git init", shell=True)
                 print(f"{BOLD}{GREEN}Initialized{RESET} a new Git Repository.")
-            subprocess.run(f"git add . && git commit -m 'Update Repo' && git push", shell=True)
+            subprocess.run(f"git add . && git commit -m 'Update Repository' && git push", shell=True)
 
     case _:
-        die("Invalid option! Use --page for more information.")
+        die("Invalid option! Use `page` for more information.")
