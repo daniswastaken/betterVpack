@@ -1,0 +1,14 @@
+[header]
+name = "WelLibJS"
+des = "Welcome Library Add-on"
+
+[modules]
+type = "script"
+
+[depen]
+
+[metadata]
+author = ["Codingmc8"]
+
+[locationbar]
+path = ""

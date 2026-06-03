@@ -49,7 +49,7 @@ match arg:
         header = {
             "allow_random_seed": bool(header_config.get("allow_random_seed", False)),
             "base_game_version": list(header_config.get("base_game_version", [1, 21, 0])),
-            "des": str(header_config.get("des", "A Minecraft Addon")),
+            "description": str(header_config.get("des", "A Minecraft Addon")),
             "lock_template_options": bool(header_config.get("lock_template_options", False)),
             "name": str(header_config.get("name", "Unnamed Pack")),
             "min_engine_version": list(header_config.get("min_engine_version", [1, 20, 0])),
