@@ -1,4 +1,4 @@
-import shutil, sys, pathlib, os, uuid, tomllib, json, subprocess, zipfile
+import shutil, sys, pathlib, os, uuid, tomllib, json, subprocess, zipfile, time
 
 # Definisi Warna
 RED = "\033[31m"
@@ -12,7 +12,7 @@ def die(message):
     sys.exit(1)
 
 if len(sys.argv) < 2:
-    die("No command specified! Use --page for help.")
+    die("No command specified! Use `page` for help.")
 
 arg = sys.argv[1]
 
