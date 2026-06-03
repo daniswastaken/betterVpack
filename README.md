@@ -12,9 +12,6 @@ software ini punya beberapa argument penunjang untuk mengotomasi tugas setup pro
 - `mcaddon [text_file]` => membungkus beberapa project mcpack anda dan mengubahnya menjadi file mcaddon yang siap di import ke `Minecraft`
 - `commit [project] [branch]` => sebuah system opsional yang digunakan bagi developer yang mau upload code sumber nya langsung ke Github secara otomatis lewat CLI (Command Line Interface) Terminal, dilengkapi dengan system requirement checker yang membuat anda bisa cek apakah git anda tersedia di system atau tidak tanpa membebankan system anda.
 
-# Apa beda nya langsung path dan argument --all pada fungsi commit ?
-path hanya push 1 spesifik project saja, sedangkan argument --all mengupload seluruh isi project dalam 1 root folder langsung ke Github repository
-
 # System Requirement
 - `python/python3`
 - `git`
