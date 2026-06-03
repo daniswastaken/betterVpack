@@ -26,6 +26,20 @@ def message(text, level: int):
     else:
         print(text)
 
+def version(changelog="CHANGELOG.txt"):
+    file = pathlib.Path(changelog)
+    if not file.exists():
+        return "Changelog tidak ditemukan."
+
+    block = []
+    with file.open('r') as f:
+        for line in f:
+            stripped = line.strip()
+            if not stripped:
+                break
+            block.append(stripped)
+    return "\n".join(block)
+
 if len(sys.argv) < 2:
     message("No command specified! Use `help` for help.", 4)
     sys.exit(1)
@@ -41,12 +55,9 @@ match arg:
         print("  mcpack [folder_project]            Create a compressed archive")
         print("  mcaddon [link_file]                Create a Minecraft Addon container from a .txt file")
         print("  commit [path] [repository_name]    Git auto-sync\n")
-
-        if not pathlib.Path("CHANGELOG.txt").exists():
-            message("CHANGELOG.txt not found!", 3)
-        else:
-            with open("CHANGELOG.txt", "r", encoding="utf-8") as file_version:
-                print(file_version.readlines()[-1].strip())
+        
+        versi = version()
+        print(versi + "\n")
         
         if shutil.which("python") or shutil.which("python3"):
             message("Python found.", 2)
