@@ -118,7 +118,7 @@ match arg:
         
         path = str(config["locationbar"].get("path"))
         full = os.path.join(path, str(header_config.get("name", "Unnamed Pack")))
-        git_init = subprocess.run("git init", cwd=full, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        #git_init = subprocess.run("git init", cwd=full, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
         os.makedirs(full, exist_ok=True)
         manifest_path = os.path.join(full, "manifest.json")
