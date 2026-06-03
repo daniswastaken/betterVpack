@@ -151,6 +151,13 @@ match arg:
         os.makedirs(full, exist_ok=True)
         manifest_path = os.path.join(full, "manifest.json")
         
+        try:
+            subprocess.run(['git', 'init'], cwd=full, check=True, 
+                           stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+            print(f"Git initialized successfully in {full}")
+        except subprocess.CalledProcessError as e:
+            message(f"Failed to initialize git: {e.stderr.decode().strip()}", 4)
+        
         if modules and modules[0].get("type") == "script":
             scripts_path = os.path.join(full, "scripts")
             os.makedirs(scripts_path, exist_ok=True)
@@ -236,8 +243,10 @@ match arg:
             subprocess.run("git init", shell=True)
             message("Initialized a new Git Repository.", 2)
         
-        git_upload = f"git add {input_path} " + " git commit -m 'Update Repository' " + f" git push origin {repo}"
-        subprocess.run(git_upload, shell=True)
+        subprocess.run(["git", "add", input_path], check=True)
+        subprocess.run(["git", "commit", "-m", "Update Repository"], check=True)
+        
+        subprocess.run(["git", "push", "origin", repo], check=True)
         message(f"Changes committed and pushed to {repo} successfully.", 2)
     case _:
         message(f"Unknown command: {arg}. Use `help` for help.", 4)
