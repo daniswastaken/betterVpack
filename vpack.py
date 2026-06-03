@@ -1,6 +1,5 @@
-import shutil, sys, pathlib, os, uuid, tomllib, json, subprocess, zipfile, time
+import shutil, sys, pathlib, os, uuid, tomllib, json, subprocess, zipfile
 
-# Definisi Warna
 RED = "\033[31m"
 BOLD = "\033[1m"
 RESET = "\033[0m"
