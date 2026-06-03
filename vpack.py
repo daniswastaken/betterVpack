@@ -196,7 +196,7 @@ match arg:
                             subprocess.run(f"git add {path}", shell=True)
                         else:
                             print(f"{BOLD}{RED}Error:{RESET} File not found: {path}")
-                subprocess.run("git commit -m 'Update multiple files' && git push", shell=True)
+                subprocess.run("git commit -m 'Update meultiple files' && git push", shell=True)
             except Exception as e:
                 die(str(e))
         else:
