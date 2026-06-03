@@ -1,8 +1,0 @@
-[header]
-name = "test addon resource"
-
-[modules]
-type = "resources"
-
-[locationbar]
-path = "example/manual/"

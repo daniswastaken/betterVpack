@@ -3,3 +3,4 @@
 0.0.3 : add --mcaddon function
 0.0.4 : combine help, version and check to --page
 0.0.5 : simplify the function and add commit function for auto push to github repository
+0.0.6 : Codebase Modularization

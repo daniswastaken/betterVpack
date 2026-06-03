@@ -1,0 +1,9 @@
+[header]
+name = "Welcome"
+des = "Welcome Add-on Test"
+
+[modules]
+type = "data"
+
+[location]
+path = "."

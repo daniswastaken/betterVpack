@@ -1,50 +1,79 @@
-import shutil, sys, pathlib, os, uuid, tomllib, json, subprocess, zipfile
+import sys
+import shutil
+import pathlib
+import uuid
+import os
+import tomllib
+import json
+import zipfile
+import subprocess
 
 RED = "\033[31m"
-BOLD = "\033[1m"
-RESET = "\033[0m"
 GREEN = "\033[92m"
 YELLOW = "\033[33m"
+BOLD = "\033[1m"
+RESET = "\033[0m"
 
-def die(message):
-    print(f"{BOLD}{RED}Error:{RESET} {message}")
-    sys.exit(1)
+def message(text, level: int):
+    if level == 1:
+        print(text)
+    elif level == 2:
+        print(f"{BOLD}{GREEN}Success:{RESET} {text}")
+    elif level == 3:
+        print(f"{BOLD}{YELLOW}Warning:{RESET} {text}")
+    elif level == 4:
+        print(f"{BOLD}{RED}Error:{RESET} {text}")
+    else:
+        print(text)
 
 if len(sys.argv) < 2:
-    die("No command specified! Use `page` for help.")
+    message("No command specified! Use `help` for help.", 4)
+    sys.exit(1)
 
 arg = sys.argv[1]
 
 match arg:
-    case "page":
+    case "help":
         print("usage: python3 vpack.py [options] [more]\n")
         print("options:")
-        print("  page                      Show this help message")
-        print("  link [toml_file_config]   Create a symbolic link")
-        print("  mcpack [folder_project]   Create a compressed archive")
-        print("  mcaddon [link_file]       Create a Minecraft Addon container from a .txt file")
-        print("  commit [path/--all]       Git auto-sync\n")
+        print("  help                               Show this help message")
+        print("  link [toml_file_config]            Create a symbolic link")
+        print("  mcpack [folder_project]            Create a compressed archive")
+        print("  mcaddon [link_file]                Create a Minecraft Addon container from a .txt file")
+        print("  commit [path] [repository_name]    Git auto-sync\n")
 
         if not pathlib.Path("CHANGELOG.txt").exists():
-            print(f"{BOLD}{YELLOW}Warning{RESET}: CHANGELOG.txt not found!")
+            message("CHANGELOG.txt not found!", 3)
         else:
-            with open("CHANGELOG.txt", "r", encoding="utf-8") as version:
-                print(version.readlines()[-1].strip())
-
-        if shutil.which("git") and (shutil.which("python") or shutil.which("python3")):
-            print(f"Requirements satisfied (Python & Git {BOLD}{GREEN}found{RESET}).")
+            with open("CHANGELOG.txt", "r", encoding="utf-8") as file_version:
+                print(file_version.readlines()[-1].strip())
+        
+        if shutil.which("python") or shutil.which("python3"):
+            message("Python found.", 2)
         else:
-            die("Need python/python3 and git installed!")
-
+            message("Python not found! Please install Python to use this tool.", 4)
+            sys.exit(1)
+            
+        if shutil.which("git"):
+            message("Git found.", 2)
+        else:
+            message("Git not found! Please install Git to use this tool.", 4)
+            sys.exit(1)
     case "link":
-        if len(sys.argv) < 3: die("No TOML config specified for `link`!")
+        if len(sys.argv) < 3:
+            message("No TOML config specified for `link`!", 4)
+            sys.exit(1)
+        
         input_path = sys.argv[2]
         uuidgen = lambda: str(uuid.uuid4())
-        if not os.path.exists(f"{input_path}.toml"): die(f"Config file {input_path}.toml not found!")
+        
+        if not pathlib.Path(f"{input_path}.toml").exists():
+            message(f"Config file {input_path}.toml not found!", 4)
+            sys.exit(1)
         
         with open(f"{input_path}.toml", "rb") as file:
-                config = tomllib.load(file)
-
+            config = tomllib.load(file)
+        
         header_config = config.get("header", {})
         header = {
             "allow_random_seed": bool(header_config.get("allow_random_seed", False)),
@@ -57,10 +86,10 @@ match arg:
             "version": list(header_config.get("version", [1, 0, 0])),
             "uuid": str(header_config.get("uuid", uuidgen()))
         }
-
+        
         module_config = config.get("modules", {})
         modules = []
-
+        
         if isinstance(module_config, dict) and module_config:
             module = {
                 "description": str(module_config.get("des", "A Minecraft Add-on Modules")),
@@ -77,7 +106,7 @@ match arg:
         
         dependency_config = config.get("depen", {})
         dependencies = []
-
+        
         if isinstance(dependency_config, dict) and dependency_config:
             dependency = {
                 "module_name": str(dependency_config.get("module_name", "@minecraft/server")),
@@ -85,9 +114,9 @@ match arg:
             }
             dependencies.append(dependency)
         
-        capabilities_config = config.get("capabilities", [])
+        capabilities_config = config.get("cap", [])
         capabilities = []
-
+        
         if isinstance(capabilities_config, list) and capabilities_config:
             for capability in capabilities_config:
                 capabilities.append(str(capability))
@@ -100,7 +129,7 @@ match arg:
             "product_type": "addon",
             "generated_with": metadata_config.get("generated_with", {})
         }
-
+        
         manifest = {
             "format_version": 2,
             "header": header,
@@ -109,100 +138,107 @@ match arg:
             "capabilities": capabilities,
             "metadata": metadata
         }
-
+        
         if modules and modules[0].get("type") == "script":
             manifest["dependencies"] = dependencies
-        
         if capabilities:
             manifest["capabilities"] = capabilities
         
-        path = str(config["locationbar"].get("path"))
-        full = os.path.join(path, str(header_config.get("name", "Unnamed Pack")))
-        #git_init = subprocess.run("git init", cwd=full, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-
+        raw_path = config["location"].get("path")
+        path_string = str(pathlib.Path(raw_path).resolve())
+        
+        full = os.path.join(path_string, str(header_config.get("name", "Unnamed Pack")))
         os.makedirs(full, exist_ok=True)
         manifest_path = os.path.join(full, "manifest.json")
-
+        
         if modules and modules[0].get("type") == "script":
-            script = os.path.join(full, "scripts")
-            os.makedirs(script, exist_ok=True)
-
-            main = os.path.join(script, "main.js")
+            scripts_path = os.path.join(full, "scripts")
+            os.makedirs(scripts_path, exist_ok=True)
+            
+            main = os.path.join(scripts_path, "main.js")
             with open(main, "w", encoding="utf-8") as main_file:
-                main_file.write("// this is main code file\n")
-                main_file.write("import { world, system } from '@minecraft/server'")
+                main_file.write("import { world } from '@minecraft/server';\n")
+        
         if modules and modules[0].get("type") == "resources":
-            textures = os.path.join(full, "textures")
-            os.makedirs(textures, exist_ok=True)
+            resources_path = os.path.join(full, "textures")
+            os.makedirs(resources_path, exist_ok=True)
+        
         if modules and modules[0].get("type") == "data":
-            behaviors = os.path.join(full, "functions")
-            os.makedirs(behaviors, exist_ok=True)
-
-            mcfunction = os.path.join(behaviors, "main.mcfunction")
+            data_path = os.path.join(full, "functions")
+            os.makedirs(data_path, exist_ok=True)
+            
+            mcfunction = os.path.join(data_path, "main.mcfunction")
             with open(mcfunction, "w", encoding="utf-8") as mcfunction_file:
-                mcfunction_file.write("# this is main code file\n")
-                mcfunction_file.write("say Hello World")
+                mcfunction_file.write("say Hello, world!")
         
         target_folder = os.path.dirname(input_path)
         with open(manifest_path, "w", encoding="utf-8") as manifest_file:
             json.dump(manifest, manifest_file, indent=4)
-        print(f"Link created {BOLD}{GREEN}successfully{RESET}.")
-
-    case "mcpack":
-        if len(sys.argv) < 3: die("No directory specified for `mcpack`!")
-        input_path = sys.argv[2]
-        if not os.path.isdir(input_path): die(f"{input_path} is not a valid directory!")
         
-        shutil.make_archive(input_path, "zip", root_dir=input_path, base_dir=".")
+        message(f"Pack created successfully at {full}", 2)
+    case "mcpack":
+        if len(sys.argv) < 3:
+            message("No directory specified for `mcpack`!", 4)
+            sys.exit(1)
+        
+        input_path = sys.argv[2]
+        if not pathlib.Path(input_path).exists():
+            message(f"Directory {input_path} not found!", 4)
+            sys.exit(1)
+        
+        if not os.path.isdir(input_path):
+            message(f"{input_path} is not a valid directory!", 4)
+            sys.exit(1)
+        
+        shutil.make_archive(input_path, 'zip', root_dir=input_path, base_dir='.')
         os.rename(f"{input_path}.zip", f"{input_path}.mcpack")
-        print(f"Packaged {BOLD}{GREEN}successfully{RESET}.")
-
+        message(f"Packaged successfully as {input_path}.mcpack", 2)
     case "mcaddon":
-        if len(sys.argv) < 3: die("No text file specified for `mcaddon`!")
+        if len(sys.argv) < 3:
+            message("No text file specified for `mcaddon`!", 4)
+            sys.exit(1)
+        
         input_path = f"{sys.argv[2]}.txt"
-        if not os.path.isfile(input_path): die(f"File {input_path} not found!")
+        if not pathlib.Path(input_path).exists():
+            message(f"File {input_path} not found!", 4)
+            sys.exit(1)
+        
+        if not os.path.isfile(input_path):
+            message(f"{input_path} is not a valid file!", 4)
+            sys.exit(1)
         
         try:
-            with open(input_path, "r") as file:
+            with open(input_path, "r", encoding="utf-8") as file:
                 links = [line.strip() for line in file if line.strip()]
-                with zipfile.ZipFile(f"{input_path}.mcaddon", "w", zipfile.ZIP_DEFLATED) as addon_zip:
+                with zipfile.ZipFile(f"{input_path}.mcaddon", "w", zipfile.ZIP_DEFLATED) as zipped:
                     for i in links:
-                        if os.path.exists(i):
-                            addon_zip.write(i, arcname=os.path.basename(i))
-                        else:
-                            print(f"{BOLD}{RED}Error:{RESET} File not found: {i}")
+                        if not pathlib.Path(i).exists():
+                            message(f"File not found: {i}", 4)
+                            continue
+                        zipped.write(i, arcname=os.path.basename(i))
         except Exception as e:
-            die(str(e))
-        
-        print(f"Container {BOLD}{GREEN}successfully{RESET} created.")
-
+            message(str(e), 4)
+            sys.exit(1)
+        message(f"Container successfully created as {input_path}.mcaddon", 2)
     case "commit":
-        if len(sys.argv) < 3: die("No project specified for `commit`!")
-        if not shutil.which("git"): die(f"Git is {BOLD}{RED}not installed{RESET} or not found in PATH!")
-
+        if len(sys.argv) < 4:
+            message("No project specified for `commit`!", 4)
+            sys.exit(1)
+        
+        if not shutil.which("git"):
+            message("Git is not installed or not found in PATH!", 4)
+            sys.exit(1)
+        
         input_path = sys.argv[2]
-
-        if input_path == "--all":
-            if len(sys.argv) < 4: die("No file list specified for --all!")
-            files = sys.argv[3]
-            if not files.endswith(".txt"): die("The specified file must be a .txt file!")
-            if not os.path.isfile(files): die(f"File {files} not found!")
-            
-            try:
-                with open(files, "r") as file:
-                    for path in [line.strip() for line in file if line.strip()]:
-                        if os.path.exists(path):
-                            subprocess.run(f"git add {path}", shell=True)
-                        else:
-                            print(f"{BOLD}{RED}Error:{RESET} File not found: {path}")
-                subprocess.run("git commit -m 'Update meultiple files' && git push", shell=True)
-            except Exception as e:
-                die(str(e))
-        else:
-            if not os.path.exists(".git"):
-                subprocess.run("git init", shell=True)
-                print(f"{BOLD}{GREEN}Initialized{RESET} a new Git Repository.")
-            subprocess.run(f"git add . && git commit -m 'Update Repository' && git push", shell=True)
-
+        repo = sys.argv[3]
+        
+        if not pathlib.Path(".git").exists():
+            subprocess.run("git init", shell=True)
+            message("Initialized a new Git Repository.", 2)
+        
+        git_upload = f"git add {input_path} " + " git commit -m 'Update Repository' " + f" git push origin {repo}"
+        subprocess.run(git_upload, shell=True)
+        message(f"Changes committed and pushed to {repo} successfully.", 2)
     case _:
-        die("Invalid option! Use `page` for more information.")
+        message(f"Unknown command: {arg}. Use `help` for help.", 4)
+        sys.exit(1)

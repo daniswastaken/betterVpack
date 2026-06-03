@@ -7,9 +7,9 @@
             21,
             0
         ],
-        "des": "A Minecraft Addon",
+        "description": "Welcome Add-on Test",
         "lock_template_options": false,
-        "name": "test addon script",
+        "name": "Welcome",
         "min_engine_version": [
             1,
             20,
@@ -21,32 +21,21 @@
             0,
             0
         ],
-        "uuid": "07f7b581-12ba-4ff5-b238-1478c0e924ab"
+        "uuid": "83e65e97-4a3e-49b7-92b2-354880cb218a"
     },
     "modules": [
         {
-            "description": "",
-            "type": "script",
+            "description": "A Minecraft Add-on Modules",
+            "type": "data",
             "version": [
                 1,
                 0,
                 0
             ],
-            "uuid": "982a9b55-40a3-4a9b-ac7e-8826c8be6a35",
-            "entry": "scripts/main.js",
-            "language": "javascript"
+            "uuid": "8ac295db-c25e-4f57-b785-cb0bb7cc1a7b"
         }
     ],
-    "dependencies": [
-        {
-            "module_name": "@minecraft/server",
-            "version": [
-                1,
-                10,
-                0
-            ]
-        }
-    ],
+    "dependencies": [],
     "capabilities": [],
     "metadata": {
         "authors": [
@@ -55,10 +44,6 @@
         "license": "MIT",
         "url": "",
         "product_type": "addon",
-        "generated_with": {
-            "toml_generator": [
-                "1.0"
-            ]
-        }
+        "generated_with": {}
     }
 }

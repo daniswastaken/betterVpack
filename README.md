@@ -1,49 +1,37 @@
-# Vpack : CLI automation for Minecraft Bedrock Dev
-this software for developer who don't want to setup the project.
-only for `minecraft bedrock dev`.
-this software made with python, so it will be fast software.
-write by `CodingCraft`
+# Vpack (Virtual Pack): CLI automation for Minecraft Bedrock Dev
+software ini digunakan bagi siapa saja yang ingin membuat `Add-on Minecraft Bedrock` tapi malas untuk setup project.
+dengan software ini, anda bisa setup project hanya dalam waktu 5-10 menit saja dengan hasil yang instan.
+dibuat dengan `Python3.14.5`, software ini menyediakan banyak fitur-fitur canggih dan otomatis didalamnya.
+- Dibuat oleh `CodingCraft`
 
-# System : how to work ?
-- `python3 vpack.py page` for information about this software like help command, version, and requirement checker
-- `python3 vpack.py link test/test` for example project template
-- `python3 vpack.py mcpack example/starter_pack` for compress `starter_pack` folder into mcpack
-- `python3 vpack.py mcaddon example/starter_pack.mcpack` for contain `starter_pack.mcpack` into mcaddon
-- `python3 vpack.py commit example` for upload single project on example folder into github repository
-- `python3 vpack.py commit --all` for push all of project folder into github repository
+# System: How system work ?
+software ini punya beberapa argument penunjang untuk mengotomasi tugas setup project, di antara nya:
+- `page` => menampilkan perintah, versi update dan requirement checker
+- `link [toml_config_file]` => mengotomisasi tugas setup project menggunakan file TOML dengan instan
+- `mcpack` => membungkus project anda dan mengubahnya menjadi file mcpack siap import ke `Minecraft`
+- `mcaddon` => membungkus beberapa project mcpack anda dan mengubahnya menjadi file mcaddon yang siap di import ke `Minecraft`
+- `commit` => sebuah system opsional yang digunakan bagi developer yang mau upload code sumber nya langsung ke Github secara otomatis lewat CLI (Command Line Interface) Terminal, dilengkapi dengan system requirement checker yang membuat anda bisa cek apakah git anda tersedia di system atau tidak tanpa membebankan system anda.
 
-# What is deffirent between only path and --all in commit function ?
-Use a specific path to push a single project, or use --all to upload all projects listed in your configuration file to your GitHub repository.
+# Apa beda nya langsung path dan argument --all pada fungsi commit ?
+path hanya push 1 spesifik project saja, sedangkan argument --all mengupload seluruh isi project dalam 1 root folder langsung ke Github repository
 
 # System Requirement
 - `python/python3`
 - `git`
-
-# folder function
-- `example` folder is example mcpack project for testing
-- `test` folder just for testing feature only
-
-# version 1.0.0 : early software
-this software have 3 main function.
-- `link`      generate project template from toml file configuration
-- `mcpack`    compress folder project into the mcpack
-- `mcaddon`   compress folder project into the mcaddon
-- `page`      more information about software
-- `commit`    auto upload project to github repository
 
 # key and value : manifest edition
 `PROPERTIES`:
 - format_version
 - header
 - modules
-- dependencies
-- capabilities
+- depen
+- cap
 - metadata
 
 `HEADERS`:
 - allow_random_seed			`boolean`
 - base_game_version			`vector`
-- description				`string`
+- des       				`string`
 - lock_template_options		`boolean`
 - min_engine_version		`vector`
 - name						`string`
@@ -51,15 +39,15 @@ this software have 3 main function.
 - version					`vector`
 
 `MODULES`:
-- description				`string`
+- des				        `string`
 - type						`[resources][data][script]`
 - version					`vector`
 
-`DEPENDENCIES`:
+`DEPEN`:
 - module_name				`string`
 - version					`vector`
 
-`CAPABILITIES`			`array`
+`CAP`			            `array`
 - chemestry
 - editorExtension
 - experimental_custom_ui
@@ -80,8 +68,9 @@ NOTE AUTO GENERATE:
 - language *type="script"*	`string`
 - product_type				`string`
 
-# behind layers : automation code
-- if you want to create new project with `--link`, it just need file name and don't need extension file. because system will be replace it with .toml
-- if you want to wrippe your mcpack project using `--mcaddon`, it just need file name and don't need extension file, because system will be replace it with .txt
-- if you want to build `manifest.json` but lazy to make many key=value, you can write important thing only, if you do that, system will be replace it with another key=value in manifest.json
-- system automaticly create a new uuid when you make a new project.
+# Automation System : Beginner Error
+- jika anda ingin membuat project baru dengan argument `link`, maka anda hanya perlu membuat nama file tanpa extension saja karena system sudah mengotomisasi bagian tersebut agar tidak terjadi `Invalid Extension`
+
+- jika anda ingin membungkus project mcpack anda menggunakan argument `mcaddon`, anda wajib menggunakan file txt karena mcaddon adalah sebuah container yang berisi 2 atau lebih mcpack, maka nya system mewajibkan anda untuk menggunakan file txt supaya tugas membungkus tersebut di otomasi dengan cepat
+
+- jika anda ingin membuat `manifest.json` dengan argument `link`, tapi malas membuat banyak key=value, maka anda boleh menulis hal-hal penting saja ke dalam file konfigurasi TOML nya dan system akan mengisi kekosongan sisa nya ke dalam `manifest.json`
