@@ -8,9 +8,9 @@ dibuat dengan `Python3.14.5`, software ini menyediakan banyak fitur-fitur canggi
 software ini punya beberapa argument penunjang untuk mengotomasi tugas setup project, di antara nya:
 - `page` => menampilkan perintah, versi update dan requirement checker
 - `link [toml_config_file]` => mengotomisasi tugas setup project menggunakan file TOML dengan instan
-- `mcpack` => membungkus project anda dan mengubahnya menjadi file mcpack siap import ke `Minecraft`
-- `mcaddon` => membungkus beberapa project mcpack anda dan mengubahnya menjadi file mcaddon yang siap di import ke `Minecraft`
-- `commit` => sebuah system opsional yang digunakan bagi developer yang mau upload code sumber nya langsung ke Github secara otomatis lewat CLI (Command Line Interface) Terminal, dilengkapi dengan system requirement checker yang membuat anda bisa cek apakah git anda tersedia di system atau tidak tanpa membebankan system anda.
+- `mcpack [project_folder]` => membungkus project anda dan mengubahnya menjadi file mcpack siap import ke `Minecraft`
+- `mcaddon [text_file]` => membungkus beberapa project mcpack anda dan mengubahnya menjadi file mcaddon yang siap di import ke `Minecraft`
+- `commit [project] [branch]` => sebuah system opsional yang digunakan bagi developer yang mau upload code sumber nya langsung ke Github secara otomatis lewat CLI (Command Line Interface) Terminal, dilengkapi dengan system requirement checker yang membuat anda bisa cek apakah git anda tersedia di system atau tidak tanpa membebankan system anda.
 
 # Apa beda nya langsung path dan argument --all pada fungsi commit ?
 path hanya push 1 spesifik project saja, sedangkan argument --all mengupload seluruh isi project dalam 1 root folder langsung ke Github repository
