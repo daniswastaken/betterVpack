@@ -39,11 +39,10 @@ match arg:
         print("options:")
         print("  help                               Show this help message")
         print("  link [toml_file_config]            Create a symbolic link")
-        print("  mcpack [folder_project]            Create a compressed archive")
-        print("  mcaddon [link_file]                Create a Minecraft Addon container from a .txt file")
+        print("  zpack [--mcpack|--mcaddon] [input] Create mcpack or mcaddon archive")
         print("  commit [path] [repository_name]    Git auto-sync")
         print("  backup [project]                   Backup project to `backup` folder")
-        print("  auto-clean                         clear `backup` folder all\n")
+        print("  clean                              clear `backup` folder all\n")
         
         if shutil.which("python") or shutil.which("python3"):
             message("Python found.", 2)
@@ -179,50 +178,48 @@ match arg:
             json.dump(manifest, manifest_file, indent=4)
         
         message(f"Pack created successfully at {full}", 2)
-    case "mcpack":
-        if len(sys.argv) < 3:
-            message("No directory specified for `mcpack`!", 4)
+    case "zpack":
+        if len(sys.argv) < 4:
             sys.exit(1)
+        choice = sys.argv[2]
         
-        input_path = sys.argv[2]
-        if not pathlib.Path(input_path).exists():
-            message(f"Directory {input_path} not found!", 4)
-            sys.exit(1)
-        
-        if not os.path.isdir(input_path):
-            message(f"{input_path} is not a valid directory!", 4)
-            sys.exit(1)
-        
-        shutil.make_archive(input_path, 'zip', root_dir=input_path, base_dir='.')
-        os.rename(f"{input_path}.zip", f"{input_path}.mcpack")
-        message(f"Packaged successfully as {input_path}.mcpack", 2)
-    case "mcaddon":
-        if len(sys.argv) < 3:
-            message("No text file specified for `mcaddon`!", 4)
-            sys.exit(1)
-        
-        input_path = f"{sys.argv[2]}.txt"
-        if not pathlib.Path(input_path).exists():
-            message(f"File {input_path} not found!", 4)
-            sys.exit(1)
-        
-        if not os.path.isfile(input_path):
-            message(f"{input_path} is not a valid file!", 4)
-            sys.exit(1)
-        
-        try:
-            with open(input_path, "r", encoding="utf-8") as file:
-                links = [line.strip() for line in file if line.strip()]
-                with zipfile.ZipFile(f"{input_path}.mcaddon", "w", zipfile.ZIP_DEFLATED) as zipped:
+        if choice == "--mcpack":
+            input_path = sys.argv[3]
+            if not pathlib.Path(input_path).exists() and not os.path.isdir(input_path):
+                message(f"Directory {input_path} is not a valid directory", 4)
+                sys.exit(1)
+            
+            shutil.make_archive(input_path, 'zip', root_dir=input_path, base_dir='.')
+            os.rename(f"{input_path}.zip", f"{input_path}.mcpack")
+            message(f"Packaged successfully as {input_path}.mcpack", 2)
+        elif choice == "--mcaddon":
+            if len(sys.argv) < 4:
+                message("No text file specified for `mcaddon`!", 4)
+                sys.exit(1)
+
+            target_name = sys.argv[3]
+            input_file = f"{target_name}.txt"
+            path = pathlib.Path(input_file)
+
+            if not path.exists() or not path.is_file():
+                message(f"File {input_file} not found or is not a valid file!", 4)
+                sys.exit(1)
+
+            output_file = f"{target_name}.mcaddon"
+
+            try:
+                with open(input_file, "r", encoding="utf-8") as file:
+                    links = [line.strip() for line in file if line.strip()]
+                with zipfile.ZipFile(output_file, "w", zipfile.ZIP_DEFLATED) as zipped:
                     for i in links:
                         if not pathlib.Path(i).exists():
                             message(f"File not found: {i}", 4)
                             continue
                         zipped.write(i, arcname=os.path.basename(i))
-        except Exception as e:
-            message(str(e), 4)
-            sys.exit(1)
-        message(f"Container successfully created as {input_path}.mcaddon", 2)
+                message(f"Container successfully created as {output_file}", 2)
+            except Exception as e:
+                message(f"Error: {str(e)}", 4)
+                sys.exit(1)
     case "commit":
         if len(sys.argv) < 4:
             message("No project specified for `commit`!", 4)
@@ -267,7 +264,7 @@ match arg:
         elif input_path.is_file():
             shutil.copy2(input_path, target_folder / input_path.name)
             message(f"Backup file {input_path} has been created!", 2)
-    case "auto-clean":
+    case "clean":
         backup_f = pathlib.Path("backup")
         while True:
             confirm = input("Are you sure you want to delete ALL backups? [y/n] ")

@@ -6,12 +6,16 @@ dibuat dengan `Python3.14.5`, software ini menyediakan banyak fitur-fitur canggi
 
 # System: How system work ?
 software ini punya beberapa argument penunjang untuk mengotomasi tugas setup project, di antara nya:
-- `page` => menampilkan perintah, versi update dan requirement checker
+- `page` => menampilkan perintah dan requirement checker
 - `link [toml_config_file]` => mengotomisasi tugas setup project menggunakan file TOML dengan instan
-- `mcpack [project_folder]` => membungkus project anda dan mengubahnya menjadi file mcpack siap import ke `Minecraft`
-- `mcaddon [text_file]` => membungkus beberapa project mcpack anda dan mengubahnya menjadi file mcaddon yang siap di import ke `Minecraft`
+
+- `zpack [--mcpack|--mcaddon] [input]` => sebuah system pembungkus project berbasis ZIP, ada 2 cara kerja berbeda pada masing-masing flag. pertama `--mcpack`... fungsi ini cuma menerima 1 input folder project saja. sedangkan `--mcaddon` cuma menerima 1 input file text untuk membungkus beberapa project mcpack anda sekaligus lewat jalur file text yang berisi folder path project mcpack anda
+
 - `commit [project] [branch]` => sebuah system opsional yang digunakan bagi developer yang mau upload code sumber nya langsung ke Github secara otomatis lewat CLI (Command Line Interface) Terminal, dilengkapi dengan system requirement checker yang membuat anda bisa cek apakah git anda tersedia di system atau tidak tanpa membebankan system anda.
+
 - `backup [project]` => sebuah system opsional yang bisa anda gunakan untuk backup project anda, karena fungsi ini bersifat opsional... anda bisa backup project atau tidak sama sekali, secara default backup ini tidak akan berjalan otomatis bersamaan dengan dibuatnya sebuah project menggunakan `link`, anda harus melakukan nya manual agar tidak membebankan penyimpanan setiap kali ada perubahan pada stuktur ataupun alur project.
+
+- `clean` => sebuah system pembersih total yang bisa anda gunakan untuk membersihkan `cache` pada folder `backup` agar peyimpanan anda menjadi lebih bersih. fungsi ini berjalan secara manual, sama seperti fungsi `backup`, fungsi ini juga bersifat opsional.
 
 # System Requirement
 - `python/python3`
