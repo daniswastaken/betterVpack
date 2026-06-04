@@ -1,3 +1,6 @@
+[0.0.7]:
+    - added backup function
+
 [0.0.6]:
     - Modularization code
     - Optimize and advance checking system

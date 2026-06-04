@@ -30,7 +30,7 @@ def message(text, level: int):
 def version(changelog="CHANGELOG.txt"):
     file = pathlib.Path(changelog)
     if not file.exists():
-        return "Changelog tidak ditemukan."
+        return "CHANGELOG.txt not found!"
 
     block = []
     with file.open('r') as f:
@@ -164,8 +164,7 @@ match arg:
         manifest_path = os.path.join(full, "manifest.json")
         
         try:
-            subprocess.run(['git', 'init'], cwd=full, check=True, 
-                           stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+            subprocess.run(['git', 'init'], cwd=full, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
             print(f"Git initialized successfully in {full}")
         except subprocess.CalledProcessError as e:
             message(f"Failed to initialize git: {e.stderr.decode().strip()}", 4)
@@ -279,10 +278,10 @@ match arg:
         
         if input_path.is_dir():
             shutil.copytree(input_path, target_folder / input_path.name)
-            message("Backup folder has been created!", 2)
+            message(f"Backup folder {input_path} has been created!", 2)
         elif input_path.is_file():
             shutil.copy2(input_path, target_folder / input_path.name)
-            message("Backup file has been created!", 2)
+            message(f"Backup file {input_path} has been created!", 2)
     case _:
         message(f"Unknown command: {arg}. Use `help` for help.", 4)
         sys.exit(1)

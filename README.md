@@ -11,6 +11,7 @@ software ini punya beberapa argument penunjang untuk mengotomasi tugas setup pro
 - `mcpack [project_folder]` => membungkus project anda dan mengubahnya menjadi file mcpack siap import ke `Minecraft`
 - `mcaddon [text_file]` => membungkus beberapa project mcpack anda dan mengubahnya menjadi file mcaddon yang siap di import ke `Minecraft`
 - `commit [project] [branch]` => sebuah system opsional yang digunakan bagi developer yang mau upload code sumber nya langsung ke Github secara otomatis lewat CLI (Command Line Interface) Terminal, dilengkapi dengan system requirement checker yang membuat anda bisa cek apakah git anda tersedia di system atau tidak tanpa membebankan system anda.
+- `backup [project]` => sebuah system opsional yang bisa anda gunakan untuk backup project anda, karena fungsi ini bersifat opsional... anda bisa backup project atau tidak sama sekali, secara default backup ini tidak akan berjalan otomatis bersamaan dengan dibuatnya sebuah project menggunakan `link`, anda harus melakukan nya manual agar tidak membebankan penyimpanan setiap kali ada perubahan pada stuktur ataupun alur project.
 
 # System Requirement
 - `python/python3`
