@@ -27,20 +27,6 @@ def message(text, level: int):
     else:
         print(text)
 
-def version(changelog="CHANGELOG.txt"):
-    file = pathlib.Path(changelog)
-    if not file.exists():
-        return "CHANGELOG.txt not found!"
-
-    block = []
-    with file.open('r') as f:
-        for line in f:
-            stripped = line.strip()
-            if not stripped:
-                break
-            block.append(stripped)
-    return "\n".join(block)
-
 if len(sys.argv) < 2:
     message("No command specified! Use `help` for help.", 4)
     sys.exit(1)
@@ -56,9 +42,8 @@ match arg:
         print("  mcpack [folder_project]            Create a compressed archive")
         print("  mcaddon [link_file]                Create a Minecraft Addon container from a .txt file")
         print("  commit [path] [repository_name]    Git auto-sync")
-        print("  backup [project]                   Backup project to `backup` folder\n")
-        
-        print(version() + "\n")
+        print("  backup [project]                   Backup project to `backup` folder")
+        print("  auto-clean                         clear `backup` folder all\n")
         
         if shutil.which("python") or shutil.which("python3"):
             message("Python found.", 2)
@@ -282,6 +267,26 @@ match arg:
         elif input_path.is_file():
             shutil.copy2(input_path, target_folder / input_path.name)
             message(f"Backup file {input_path} has been created!", 2)
+    case "auto-clean":
+        backup_f = pathlib.Path("backup")
+        while True:
+            confirm = input("Are you sure you want to delete ALL backups? [y/n] ")
+            if confirm == "y" or confirm == "Y":
+                if backup_f.exists() and any(backup_f.iterdir()):
+                    for i in backup_f.iterdir():
+                        if i.is_dir():
+                            shutil.rmtree(i)
+                        else:
+                            i.unlink()
+                            message("All backup have been purged", 2)
+                else:
+                    message("Backup folder is already empty or doesn't exist.", 3)
+                break
+            elif confirm == "n" or confirm == "N":
+                message("Operation cancelled..", 1)
+                break
+            else:
+                continue
     case _:
         message(f"Unknown command: {arg}. Use `help` for help.", 4)
         sys.exit(1)
