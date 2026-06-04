@@ -7,6 +7,7 @@ import tomllib
 import json
 import zipfile
 import subprocess
+from datetime import datetime
 
 RED = "\033[31m"
 GREEN = "\033[92m"
@@ -54,10 +55,10 @@ match arg:
         print("  link [toml_file_config]            Create a symbolic link")
         print("  mcpack [folder_project]            Create a compressed archive")
         print("  mcaddon [link_file]                Create a Minecraft Addon container from a .txt file")
-        print("  commit [path] [repository_name]    Git auto-sync\n")
+        print("  commit [path] [repository_name]    Git auto-sync")
+        print("  backup [project]                   Backup project to `backup` folder\n")
         
-        versi = version()
-        print(versi + "\n")
+        print(version() + "\n")
         
         if shutil.which("python") or shutil.which("python3"):
             message("Python found.", 2)
@@ -259,6 +260,29 @@ match arg:
         
         subprocess.run(["git", "push", "origin", repo], check=True)
         message(f"Changes committed and pushed to {repo} successfully.", 2)
+    case "backup":
+        if len(sys.argv) < 3:
+            if not pathlib.Path("backup").exists():
+                os.makedirs("backup", exist_ok=True)
+                message("`backup` folder has been created!", 2)
+                sys.exit(1)
+            message("No project specified for backup", 4)
+            sys.exit(1)
+        
+        input_path = pathlib.Path(sys.argv[2])
+        backup_f = pathlib.Path("backup")
+        
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        target_folder = backup_f / timestamp
+        
+        target_folder.mkdir(parents=True, exist_ok=True)
+        
+        if input_path.is_dir():
+            shutil.copytree(input_path, target_folder / input_path.name)
+            message("Backup folder has been created!", 2)
+        elif input_path.is_file():
+            shutil.copy2(input_path, target_folder / input_path.name)
+            message("Backup file has been created!", 2)
     case _:
         message(f"Unknown command: {arg}. Use `help` for help.", 4)
         sys.exit(1)
